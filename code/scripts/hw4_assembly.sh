@@ -44,3 +44,11 @@ Rscript code/scripts/hw4_plotCDF2.R \
 ~/FlyBaseHW4/reference_contig_lengths.txt \
 ~/FlyBaseHW4/reference_scaffold_lengths.txt \
 output/figures/hw4_assembly_contiguity.png
+
+# assessing genome completeness using compleasm
+
+cd ~/FlyBaseHW4
+compleasm run -a assembly/ISO.asm.bp.p_ctg.fasta -o compleasm_hifiasm -l diptera --odb odb10 -t 16
+compleasm run -a dmel-all-chromosome-r6.69.fasta -o compleasm_reference -l diptera --odb odb10 -t 16
+cat compleasm_hifiasm/summary.txt
+cat compleasm_reference/summary.txt
