@@ -12,3 +12,4 @@ keep <- tab[rowSums(tab[, samples]) > 0 & tab$Domain == "Bacteria", ]				#drops 
 nrow(keep)                                   							#how many features survived? we expect 3809
 writeLines(keep$Feature.ID, file.path(proj, "data/work/keep_feature_ids.txt"))			#writing into a textfile.
 
+# from this point, continue to final_project_blast.sh

@@ -39,7 +39,7 @@ print(c(
   matched_asvs_found = sum(in_blast & has_match)
 ))
 
-# calculate the percentage of reads and pools the 24 leaf samples
+# calculate the percentage of reads overlapped across the 11 SM_P samples
 total_reads <- sum(as.matrix(abundance[in_blast, leaf_columns]))
 matched_reads <- sum(as.matrix(abundance[in_blast & has_match, leaf_columns]))
 
@@ -224,7 +224,7 @@ print(data.frame(
   matched_genera = matched_genus_counts
 )) 
 
-# rerunning wilcox test and firth regression because it appeared that the no. of matches depends strongly on cutoff percent
+# refit the firth regression at each cutoff  because it appeared that the no. of matches depends strongly on cutoff percent
 sensitivity_results <- lapply(cutoffs, function(cutoff) {
   passing_ids <- blast_hits$query_id[
     blast_hits$identity >= cutoff & query_coverage >= 0.90

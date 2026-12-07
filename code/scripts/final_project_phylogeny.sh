@@ -6,6 +6,16 @@ work_dir="$project/data/work"
 tree_dir="$project/results/trees"
 mkdir -p "$tree_dir"
 
+proj="$HOME/Phyllo_project"
+
+awk '
+  NR == FNR { wanted[$1] = 1; next }
+  /^>/ { keep = (substr($1, 2) in wanted) }
+  keep
+' "$proj/data/work/genus_representative_ids.txt" \
+  "$proj/data/raw/community/sequences.fasta" \
+  > "$proj/data/work/genus_representatives.fasta"
+
 # start with the FASTA file that contains one representative ASV per genus
 input="$work_dir/genus_representatives.fasta"
 alignment="$work_dir/genus_representatives_aligned.fasta"
@@ -67,3 +77,6 @@ echo "Building the tree from $aligned_count aligned sequences..."
 test -s "${tree}.tmp"
 mv "${tree}.tmp" "$tree"
 echo "Saved tree: $tree"
+
+
+# from this point, continue with final_project_phylogeny.R

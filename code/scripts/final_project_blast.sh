@@ -5,13 +5,13 @@
 
 # use blast to compare the community sequences against the 89 isolate sequences
 blastn \
-  -query "/data/homezvol1/kkamble/Phyllo_project/data/raw/community/sequences.fasta" \
-  -subject "/data/homezvol1/kkamble/Phyllo_project/data/work/isolates.fasta" \
+  -query "$HOME/Phyllo_project/data/raw/community/sequences.fasta" \
+  -subject "$HOME/Phyllo_project/data/work/isolates.fasta" \
   -task blastn \
   -outfmt '6 qseqid sseqid pident length qlen slen qstart qend sstart send evalue bitscore' \
-  -out "/data/homezvol1/kkamble/Phyllo_project/results/tables/community_vs_isolates.tsv"
+  -out "$HOME/Phyllo_project/results/tables/community_vs_isolates.tsv"
 
-head "/data/homezvol1/kkamble/Phyllo_project/results/tables/community_vs_isolates.tsv" 
+head "$HOME/Phyllo_project/results/tables/community_vs_isolates.tsv" 
 
 # filter the results of the blast so that it only includes sequences with at least 97% identity and 90% query coverage 
 tables="$HOME/Phyllo_project/results/tables"
@@ -35,4 +35,4 @@ cut -f1 "$tables/community_vs_isolates_filtered.tsv" |
 
 wc -l "$tables/matched_asv_ids.txt"
 
-
+# from this point, continure with final_project_overlap.R
